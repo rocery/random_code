@@ -41,13 +41,13 @@ def run_speedtest():
 
     # return ping, download, upload, server
 
-def save_results(isp, download, upload, ping, timestamp, server):
+def save_results(isp, download, upload, ping, timestamp, server, server_test):
     conn = mysql.connector.connect(**DB_CONFIG)
     cursor = conn.cursor()
 
     query = """
-        INSERT INTO isp_speedtest (isp, download_mbps, upload_mbps, ping_ms, created_at, server_city)
-        VALUES (%s, %s, %s, %s, %s, %s)
+        INSERT INTO isp_speedtest (isp, download_mbps, upload_mbps, ping_ms, created_at, server_city, server)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
     """
     cursor.execute(query, (
         isp,
@@ -64,6 +64,7 @@ def save_results(isp, download, upload, ping, timestamp, server):
 def main():
     isp, ping, download, upload, server = run_speedtest()
     timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    server_test = "Aihihihih"
 
     save_results(
         isp, 
@@ -71,7 +72,8 @@ def main():
         float("{0:.2f}".format(upload)),
         float("{0:.2f}".format(ping)),
         timestamp,
-        server
+        server,
+        server_test
     )
     
 if __name__ == "__main__":
