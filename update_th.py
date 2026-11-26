@@ -1,3 +1,5 @@
+# UPDATE OTOMATIS SUHU DAN KELEMBAPAN SESUAI average_data, JIKA DATA NULL MAKA AKAN DILEWAT
+
 import mysql.connector
 import random
 from datetime import datetime
